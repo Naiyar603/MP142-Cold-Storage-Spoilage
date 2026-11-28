@@ -1,0 +1,15 @@
+MP142.env/
+__pycache__/
+*.pyc
+.pytest_cache/
+.git/
+.dvc/
+data/
+notebooks/
+reports/
+report/
+predictions/
+mlruns/
+mlflow.db
+tests/
+*.ipynb

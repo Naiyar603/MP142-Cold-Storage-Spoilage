@@ -1,0 +1,608 @@
+{
+    "train": {
+        "dataset_name": "train",
+        "rows": 1030,
+        "columns": 11,
+        "schema": {
+            "expected_columns": [
+                "record_id",
+                "date",
+                "storage_days",
+                "temp_set_c",
+                "humidity_pct",
+                "power_cuts_hours",
+                "bag_weight_kg",
+                "door_openings_per_day",
+                "crop",
+                "chamber",
+                "spoilage_pct"
+            ],
+            "actual_columns": [
+                "record_id",
+                "date",
+                "storage_days",
+                "temp_set_c",
+                "humidity_pct",
+                "power_cuts_hours",
+                "bag_weight_kg",
+                "door_openings_per_day",
+                "crop",
+                "chamber",
+                "spoilage_pct"
+            ],
+            "missing_columns": [],
+            "unexpected_columns": [],
+            "schema_valid": true
+        },
+        "missing_values": {
+            "column_report": {
+                "record_id": {
+                    "missing_count": 0,
+                    "missing_percentage": 0.0
+                },
+                "date": {
+                    "missing_count": 0,
+                    "missing_percentage": 0.0
+                },
+                "storage_days": {
+                    "missing_count": 0,
+                    "missing_percentage": 0.0
+                },
+                "temp_set_c": {
+                    "missing_count": 0,
+                    "missing_percentage": 0.0
+                },
+                "humidity_pct": {
+                    "missing_count": 0,
+                    "missing_percentage": 0.0
+                },
+                "power_cuts_hours": {
+                    "missing_count": 0,
+                    "missing_percentage": 0.0
+                },
+                "bag_weight_kg": {
+                    "missing_count": 0,
+                    "missing_percentage": 0.0
+                },
+                "door_openings_per_day": {
+                    "missing_count": 0,
+                    "missing_percentage": 0.0
+                },
+                "crop": {
+                    "missing_count": 0,
+                    "missing_percentage": 0.0
+                },
+                "chamber": {
+                    "missing_count": 0,
+                    "missing_percentage": 0.0
+                },
+                "spoilage_pct": {
+                    "missing_count": 0,
+                    "missing_percentage": 0.0
+                }
+            },
+            "total_missing_cells": 0
+        },
+        "duplicates": {
+            "exact_duplicate_rows": 30,
+            "duplicate_record_id_count": 30,
+            "duplicate_record_ids": [
+                "R00037",
+                "R00052",
+                "R00106",
+                "R00108",
+                "R00225",
+                "R00236",
+                "R00252",
+                "R00311",
+                "R00388",
+                "R00406",
+                "R00409",
+                "R00438",
+                "R00504",
+                "R00549",
+                "R00568",
+                "R00620",
+                "R00634",
+                "R00642",
+                "R00657",
+                "R00660",
+                "R00674",
+                "R00706",
+                "R00726",
+                "R00775",
+                "R00806",
+                "R00809",
+                "R00817",
+                "R00847",
+                "R00858",
+                "R00981"
+            ]
+        },
+        "data_types": {},
+        "range_issues": {
+            "spoilage_pct": {
+                "expected_range": [
+                    0,
+                    100
+                ],
+                "invalid_count": 1,
+                "sample_values": [
+                    100.3
+                ]
+            }
+        },
+        "categories": {
+            "crop": {
+                "unique_count": 18,
+                "unique_values": [
+                    "apple",
+                    "onion",
+                    "potato",
+                    "Apple",
+                    "potato ",
+                    "pot.",
+                    " potato",
+                    "Potato",
+                    "oni.",
+                    "POTATO",
+                    "onion ",
+                    "ONION",
+                    " onion",
+                    "Onion",
+                    "app.",
+                    " apple",
+                    "APPLE",
+                    "apple "
+                ]
+            },
+            "chamber": {
+                "unique_count": 3,
+                "unique_values": [
+                    "Chamber 1",
+                    "Chamber 3",
+                    "Chamber 2"
+                ]
+            }
+        },
+        "dates": {
+            "invalid_dates": 0,
+            "minimum_date": "2026-01-01",
+            "maximum_date": "2026-06-30"
+        },
+        "numeric_summary": {
+            "storage_days": {
+                "count": 1030.0,
+                "mean": 90.7757,
+                "std": 49.654,
+                "min": 5.0,
+                "25%": 49.0,
+                "50%": 88.5,
+                "75%": 134.0,
+                "max": 180.0
+            },
+            "temp_set_c": {
+                "count": 1030.0,
+                "mean": 5.5183,
+                "std": 2.5892,
+                "min": 1.0,
+                "25%": 3.3,
+                "50%": 5.6,
+                "75%": 7.7,
+                "max": 10.0
+            },
+            "humidity_pct": {
+                "count": 1030.0,
+                "mean": 83.9544,
+                "std": 8.2051,
+                "min": 70.0,
+                "25%": 77.0,
+                "50%": 84.5,
+                "75%": 91.0,
+                "max": 98.0
+            },
+            "power_cuts_hours": {
+                "count": 1030.0,
+                "mean": 30.339,
+                "std": 17.6371,
+                "min": 0.0,
+                "25%": 14.7,
+                "50%": 30.05,
+                "75%": 46.2,
+                "max": 60.0
+            },
+            "bag_weight_kg": {
+                "count": 1030.0,
+                "mean": 49.8485,
+                "std": 5.7794,
+                "min": 40.0,
+                "25%": 44.8,
+                "50%": 49.7,
+                "75%": 54.6,
+                "max": 60.0
+            },
+            "door_openings_per_day": {
+                "count": 1030.0,
+                "mean": 18.3903,
+                "std": 12.0712,
+                "min": 0.0,
+                "25%": 7.0,
+                "50%": 18.0,
+                "75%": 29.0,
+                "max": 40.0
+            },
+            "spoilage_pct": {
+                "count": 1030.0,
+                "mean": 8.0128,
+                "std": 8.3962,
+                "min": 0.95,
+                "25%": 5.51,
+                "50%": 7.145,
+                "75%": 8.8,
+                "max": 100.3
+            }
+        }
+    },
+    "later": {
+        "dataset_name": "later",
+        "rows": 300,
+        "columns": 11,
+        "schema": {
+            "expected_columns": [
+                "record_id",
+                "date",
+                "storage_days",
+                "temp_set_c",
+                "humidity_pct",
+                "power_cuts_hours",
+                "bag_weight_kg",
+                "door_openings_per_day",
+                "crop",
+                "chamber",
+                "spoilage_pct"
+            ],
+            "actual_columns": [
+                "record_id",
+                "date",
+                "storage_days",
+                "temp_set_c",
+                "humidity_pct",
+                "power_cuts_hours",
+                "bag_weight_kg",
+                "door_openings_per_day",
+                "crop",
+                "chamber",
+                "spoilage_pct"
+            ],
+            "missing_columns": [],
+            "unexpected_columns": [],
+            "schema_valid": true
+        },
+        "missing_values": {
+            "column_report": {
+                "record_id": {
+                    "missing_count": 0,
+                    "missing_percentage": 0.0
+                },
+                "date": {
+                    "missing_count": 0,
+                    "missing_percentage": 0.0
+                },
+                "storage_days": {
+                    "missing_count": 0,
+                    "missing_percentage": 0.0
+                },
+                "temp_set_c": {
+                    "missing_count": 0,
+                    "missing_percentage": 0.0
+                },
+                "humidity_pct": {
+                    "missing_count": 0,
+                    "missing_percentage": 0.0
+                },
+                "power_cuts_hours": {
+                    "missing_count": 0,
+                    "missing_percentage": 0.0
+                },
+                "bag_weight_kg": {
+                    "missing_count": 0,
+                    "missing_percentage": 0.0
+                },
+                "door_openings_per_day": {
+                    "missing_count": 0,
+                    "missing_percentage": 0.0
+                },
+                "crop": {
+                    "missing_count": 0,
+                    "missing_percentage": 0.0
+                },
+                "chamber": {
+                    "missing_count": 0,
+                    "missing_percentage": 0.0
+                },
+                "spoilage_pct": {
+                    "missing_count": 0,
+                    "missing_percentage": 0.0
+                }
+            },
+            "total_missing_cells": 0
+        },
+        "duplicates": {
+            "exact_duplicate_rows": 0,
+            "duplicate_record_id_count": 0,
+            "duplicate_record_ids": []
+        },
+        "data_types": {},
+        "range_issues": {},
+        "categories": {
+            "crop": {
+                "unique_count": 3,
+                "unique_values": [
+                    "potato",
+                    "apple",
+                    "onion"
+                ]
+            },
+            "chamber": {
+                "unique_count": 3,
+                "unique_values": [
+                    "Chamber 2",
+                    "Chamber 1",
+                    "Chamber 3"
+                ]
+            }
+        },
+        "dates": {
+            "invalid_dates": 0,
+            "minimum_date": "2026-07-01",
+            "maximum_date": "2026-08-31"
+        },
+        "numeric_summary": {
+            "storage_days": {
+                "count": 300.0,
+                "mean": 91.6067,
+                "std": 48.4241,
+                "min": 5.0,
+                "25%": 54.75,
+                "50%": 88.0,
+                "75%": 131.25,
+                "max": 179.0
+            },
+            "temp_set_c": {
+                "count": 300.0,
+                "mean": 5.415,
+                "std": 2.684,
+                "min": 1.0,
+                "25%": 3.175,
+                "50%": 5.3,
+                "75%": 7.825,
+                "max": 10.0
+            },
+            "humidity_pct": {
+                "count": 300.0,
+                "mean": 83.8133,
+                "std": 7.7173,
+                "min": 70.0,
+                "25%": 77.0,
+                "50%": 83.5,
+                "75%": 90.0,
+                "max": 98.0
+            },
+            "power_cuts_hours": {
+                "count": 300.0,
+                "mean": 62.3667,
+                "std": 17.1658,
+                "min": 30.9,
+                "25%": 49.075,
+                "50%": 62.7,
+                "75%": 77.5,
+                "max": 90.5
+            },
+            "bag_weight_kg": {
+                "count": 300.0,
+                "mean": 49.3197,
+                "std": 5.4502,
+                "min": 40.0,
+                "25%": 44.4,
+                "50%": 49.4,
+                "75%": 53.7,
+                "max": 59.7
+            },
+            "door_openings_per_day": {
+                "count": 300.0,
+                "mean": 20.14,
+                "std": 11.0895,
+                "min": 0.0,
+                "25%": 10.0,
+                "50%": 20.0,
+                "75%": 29.0,
+                "max": 40.0
+            },
+            "spoilage_pct": {
+                "count": 300.0,
+                "mean": 12.7576,
+                "std": 3.6261,
+                "min": 4.8,
+                "25%": 10.2575,
+                "50%": 12.47,
+                "75%": 14.9625,
+                "max": 24.6
+            }
+        }
+    },
+    "holdout": {
+        "dataset_name": "holdout",
+        "rows": 250,
+        "columns": 10,
+        "schema": {
+            "expected_columns": [
+                "record_id",
+                "date",
+                "storage_days",
+                "temp_set_c",
+                "humidity_pct",
+                "power_cuts_hours",
+                "bag_weight_kg",
+                "door_openings_per_day",
+                "crop",
+                "chamber"
+            ],
+            "actual_columns": [
+                "record_id",
+                "date",
+                "storage_days",
+                "temp_set_c",
+                "humidity_pct",
+                "power_cuts_hours",
+                "bag_weight_kg",
+                "door_openings_per_day",
+                "crop",
+                "chamber"
+            ],
+            "missing_columns": [],
+            "unexpected_columns": [],
+            "schema_valid": true
+        },
+        "missing_values": {
+            "column_report": {
+                "record_id": {
+                    "missing_count": 0,
+                    "missing_percentage": 0.0
+                },
+                "date": {
+                    "missing_count": 0,
+                    "missing_percentage": 0.0
+                },
+                "storage_days": {
+                    "missing_count": 0,
+                    "missing_percentage": 0.0
+                },
+                "temp_set_c": {
+                    "missing_count": 0,
+                    "missing_percentage": 0.0
+                },
+                "humidity_pct": {
+                    "missing_count": 0,
+                    "missing_percentage": 0.0
+                },
+                "power_cuts_hours": {
+                    "missing_count": 0,
+                    "missing_percentage": 0.0
+                },
+                "bag_weight_kg": {
+                    "missing_count": 0,
+                    "missing_percentage": 0.0
+                },
+                "door_openings_per_day": {
+                    "missing_count": 0,
+                    "missing_percentage": 0.0
+                },
+                "crop": {
+                    "missing_count": 0,
+                    "missing_percentage": 0.0
+                },
+                "chamber": {
+                    "missing_count": 0,
+                    "missing_percentage": 0.0
+                }
+            },
+            "total_missing_cells": 0
+        },
+        "duplicates": {
+            "exact_duplicate_rows": 0,
+            "duplicate_record_id_count": 0,
+            "duplicate_record_ids": []
+        },
+        "data_types": {},
+        "range_issues": {},
+        "categories": {
+            "crop": {
+                "unique_count": 3,
+                "unique_values": [
+                    "apple",
+                    "onion",
+                    "potato"
+                ]
+            },
+            "chamber": {
+                "unique_count": 3,
+                "unique_values": [
+                    "Chamber 1",
+                    "Chamber 3",
+                    "Chamber 2"
+                ]
+            }
+        },
+        "dates": {
+            "invalid_dates": 0,
+            "minimum_date": "2026-09-01",
+            "maximum_date": "2026-09-30"
+        },
+        "numeric_summary": {
+            "storage_days": {
+                "count": 250.0,
+                "mean": 90.784,
+                "std": 50.1924,
+                "min": 6.0,
+                "25%": 51.25,
+                "50%": 90.0,
+                "75%": 130.0,
+                "max": 180.0
+            },
+            "temp_set_c": {
+                "count": 250.0,
+                "mean": 5.4268,
+                "std": 2.6772,
+                "min": 1.0,
+                "25%": 3.0,
+                "50%": 5.35,
+                "75%": 7.875,
+                "max": 10.0
+            },
+            "humidity_pct": {
+                "count": 250.0,
+                "mean": 83.916,
+                "std": 8.1253,
+                "min": 70.0,
+                "25%": 77.0,
+                "50%": 84.0,
+                "75%": 91.0,
+                "max": 98.0
+            },
+            "power_cuts_hours": {
+                "count": 250.0,
+                "mean": 59.4964,
+                "std": 17.2143,
+                "min": 30.7,
+                "25%": 43.925,
+                "50%": 60.3,
+                "75%": 73.475,
+                "max": 90.6
+            },
+            "bag_weight_kg": {
+                "count": 250.0,
+                "mean": 49.5432,
+                "std": 5.9085,
+                "min": 40.3,
+                "25%": 44.1,
+                "50%": 49.55,
+                "75%": 54.2,
+                "max": 60.0
+            },
+            "door_openings_per_day": {
+                "count": 250.0,
+                "mean": 20.216,
+                "std": 11.1978,
+                "min": 0.0,
+                "25%": 10.25,
+                "50%": 21.0,
+                "75%": 30.0,
+                "max": 40.0
+            }
+        }
+    },
+    "cross_dataset": {
+        "train_later_schema_match": true,
+        "train_holdout_features_match": true
+    }
+}

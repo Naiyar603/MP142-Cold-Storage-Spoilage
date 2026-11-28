@@ -1,0 +1,418 @@
+{
+    "dataset_shapes": {
+        "train": [
+            1030,
+            11
+        ],
+        "later": [
+            300,
+            11
+        ],
+        "holdout": [
+            250,
+            10
+        ]
+    },
+    "leakage": {
+        "train_features": [
+            "bag_weight_kg",
+            "chamber",
+            "crop",
+            "date",
+            "door_openings_per_day",
+            "humidity_pct",
+            "power_cuts_hours",
+            "record_id",
+            "storage_days",
+            "temp_set_c"
+        ],
+        "holdout_features": [
+            "bag_weight_kg",
+            "chamber",
+            "crop",
+            "date",
+            "door_openings_per_day",
+            "humidity_pct",
+            "power_cuts_hours",
+            "record_id",
+            "storage_days",
+            "temp_set_c"
+        ],
+        "train_only_columns": [],
+        "holdout_only_columns": [],
+        "suspicious_feature_names": [],
+        "feature_schema_match": true,
+        "possible_leakage": false,
+        "note": "Column-level screening only. Semantic leakage must be checked separately."
+    },
+    "unit_mixups": {
+        "group_column": "chamber",
+        "numeric_screening": {
+            "storage_days": {
+                "group_statistics": {
+                    "Chamber 1": {
+                        "count": 478,
+                        "mean": 88.5418,
+                        "median": 84.0,
+                        "minimum": 6,
+                        "maximum": 180
+                    },
+                    "Chamber 2": {
+                        "count": 252,
+                        "mean": 95.8135,
+                        "median": 95.0,
+                        "minimum": 5,
+                        "maximum": 180
+                    },
+                    "Chamber 3": {
+                        "count": 300,
+                        "mean": 90.1033,
+                        "median": 89.0,
+                        "minimum": 5,
+                        "maximum": 178
+                    }
+                },
+                "unit_mixup_candidates": [],
+                "possible_unit_mixup": false
+            },
+            "temp_set_c": {
+                "group_statistics": {
+                    "Chamber 1": {
+                        "count": 478,
+                        "mean": 5.4159,
+                        "median": 5.55,
+                        "minimum": 1.0,
+                        "maximum": 10.0
+                    },
+                    "Chamber 2": {
+                        "count": 252,
+                        "mean": 5.7353,
+                        "median": 5.8,
+                        "minimum": 1.0,
+                        "maximum": 9.9
+                    },
+                    "Chamber 3": {
+                        "count": 300,
+                        "mean": 5.4993,
+                        "median": 5.6,
+                        "minimum": 1.0,
+                        "maximum": 10.0
+                    }
+                },
+                "unit_mixup_candidates": [],
+                "possible_unit_mixup": false
+            },
+            "humidity_pct": {
+                "group_statistics": {
+                    "Chamber 1": {
+                        "count": 478,
+                        "mean": 83.9623,
+                        "median": 84.5,
+                        "minimum": 70,
+                        "maximum": 98
+                    },
+                    "Chamber 2": {
+                        "count": 252,
+                        "mean": 84.1984,
+                        "median": 85.0,
+                        "minimum": 70,
+                        "maximum": 98
+                    },
+                    "Chamber 3": {
+                        "count": 300,
+                        "mean": 83.7367,
+                        "median": 84.0,
+                        "minimum": 70,
+                        "maximum": 98
+                    }
+                },
+                "unit_mixup_candidates": [],
+                "possible_unit_mixup": false
+            },
+            "power_cuts_hours": {
+                "group_statistics": {
+                    "Chamber 1": {
+                        "count": 478,
+                        "mean": 30.7207,
+                        "median": 30.95,
+                        "minimum": 0.0,
+                        "maximum": 60.0
+                    },
+                    "Chamber 2": {
+                        "count": 252,
+                        "mean": 29.0635,
+                        "median": 28.5,
+                        "minimum": 0.1,
+                        "maximum": 59.8
+                    },
+                    "Chamber 3": {
+                        "count": 300,
+                        "mean": 30.8023,
+                        "median": 31.4,
+                        "minimum": 0.2,
+                        "maximum": 59.9
+                    }
+                },
+                "unit_mixup_candidates": [],
+                "possible_unit_mixup": false
+            },
+            "bag_weight_kg": {
+                "group_statistics": {
+                    "Chamber 1": {
+                        "count": 478,
+                        "mean": 49.9814,
+                        "median": 49.8,
+                        "minimum": 40.0,
+                        "maximum": 60.0
+                    },
+                    "Chamber 2": {
+                        "count": 252,
+                        "mean": 49.9135,
+                        "median": 49.8,
+                        "minimum": 40.1,
+                        "maximum": 59.9
+                    },
+                    "Chamber 3": {
+                        "count": 300,
+                        "mean": 49.5823,
+                        "median": 49.2,
+                        "minimum": 40.1,
+                        "maximum": 60.0
+                    }
+                },
+                "unit_mixup_candidates": [],
+                "possible_unit_mixup": false
+            },
+            "door_openings_per_day": {
+                "group_statistics": {
+                    "Chamber 1": {
+                        "count": 478,
+                        "mean": 18.4247,
+                        "median": 18.0,
+                        "minimum": 0,
+                        "maximum": 40
+                    },
+                    "Chamber 2": {
+                        "count": 252,
+                        "mean": 17.7421,
+                        "median": 17.0,
+                        "minimum": 0,
+                        "maximum": 40
+                    },
+                    "Chamber 3": {
+                        "count": 300,
+                        "mean": 18.88,
+                        "median": 19.0,
+                        "minimum": 0,
+                        "maximum": 40
+                    }
+                },
+                "unit_mixup_candidates": [],
+                "possible_unit_mixup": false
+            }
+        },
+        "note": "Candidates require confirmation of the actual unit and exact conversion factor."
+    },
+    "sentinel_values": {
+        "sentinel_values_found": {},
+        "total_sentinel_occurrences": 0
+    },
+    "duplicates": {
+        "exact_duplicate_extra_rows": 30,
+        "exact_duplicate_group_rows": 60,
+        "duplicate_record_id_extra_rows": 30,
+        "duplicate_record_ids": [
+            "R00037",
+            "R00052",
+            "R00106",
+            "R00108",
+            "R00225",
+            "R00236",
+            "R00252",
+            "R00311",
+            "R00388",
+            "R00406",
+            "R00409",
+            "R00438",
+            "R00504",
+            "R00549",
+            "R00568",
+            "R00620",
+            "R00634",
+            "R00642",
+            "R00657",
+            "R00660",
+            "R00674",
+            "R00706",
+            "R00726",
+            "R00775",
+            "R00806",
+            "R00809",
+            "R00817",
+            "R00847",
+            "R00858",
+            "R00981"
+        ]
+    },
+    "stuck_sensors": {
+        "minimum_rows": 10,
+        "minimum_distinct_days": 5,
+        "suspicious_sensor_runs": {
+            "door_openings_per_day": [
+                {
+                    "chamber": "Chamber 1",
+                    "value": "3",
+                    "row_count": 40,
+                    "unique_days": 13,
+                    "start_date": "2026-05-09",
+                    "end_date": "2026-05-23"
+                },
+                {
+                    "chamber": "Chamber 2",
+                    "value": "3",
+                    "row_count": 20,
+                    "unique_days": 11,
+                    "start_date": "2026-05-09",
+                    "end_date": "2026-05-23"
+                },
+                {
+                    "chamber": "Chamber 3",
+                    "value": "3",
+                    "row_count": 26,
+                    "unique_days": 11,
+                    "start_date": "2026-05-12",
+                    "end_date": "2026-05-23"
+                }
+            ]
+        },
+        "note": "Repeated readings are candidates, not automatically confirmed sensor faults."
+    },
+    "target_typos": {
+        "candidate_count": 14,
+        "candidate_records": [
+            {
+                "record_id": "R00055",
+                "date": "2026-01-11",
+                "spoilage_pct": 100.3,
+                "candidate_divided_by_10": 10.03
+            },
+            {
+                "record_id": "R00118",
+                "date": "2026-01-23",
+                "spoilage_pct": 80.3,
+                "candidate_divided_by_10": 8.03
+            },
+            {
+                "record_id": "R00136",
+                "date": "2026-01-27",
+                "spoilage_pct": 84.5,
+                "candidate_divided_by_10": 8.45
+            },
+            {
+                "record_id": "R00164",
+                "date": "2026-01-31",
+                "spoilage_pct": 40.6,
+                "candidate_divided_by_10": 4.0600000000000005
+            },
+            {
+                "record_id": "R00276",
+                "date": "2026-02-18",
+                "spoilage_pct": 98.2,
+                "candidate_divided_by_10": 9.82
+            },
+            {
+                "record_id": "R00286",
+                "date": "2026-02-20",
+                "spoilage_pct": 68.2,
+                "candidate_divided_by_10": 6.82
+            },
+            {
+                "record_id": "R00309",
+                "date": "2026-02-24",
+                "spoilage_pct": 54.9,
+                "candidate_divided_by_10": 5.49
+            },
+            {
+                "record_id": "R00459",
+                "date": "2026-03-23",
+                "spoilage_pct": 73.3,
+                "candidate_divided_by_10": 7.33
+            },
+            {
+                "record_id": "R00508",
+                "date": "2026-04-01",
+                "spoilage_pct": 58.3,
+                "candidate_divided_by_10": 5.83
+            },
+            {
+                "record_id": "R00625",
+                "date": "2026-04-23",
+                "spoilage_pct": 39.2,
+                "candidate_divided_by_10": 3.9200000000000004
+            },
+            {
+                "record_id": "R00759",
+                "date": "2026-05-20",
+                "spoilage_pct": 78.0,
+                "candidate_divided_by_10": 7.8
+            },
+            {
+                "record_id": "R00769",
+                "date": "2026-05-21",
+                "spoilage_pct": 91.2,
+                "candidate_divided_by_10": 9.120000000000001
+            },
+            {
+                "record_id": "R00818",
+                "date": "2026-05-30",
+                "spoilage_pct": 89.6,
+                "candidate_divided_by_10": 8.959999999999999
+            },
+            {
+                "record_id": "R00918",
+                "date": "2026-06-16",
+                "spoilage_pct": 80.5,
+                "candidate_divided_by_10": 8.05
+            }
+        ],
+        "note": "Candidates are not corrected automatically. Confirm the 10x pattern before cleaning."
+    },
+    "spelling_variants": {
+        "crop": {
+            "raw_unique_count": 18,
+            "clean_reference_categories": [
+                "apple",
+                "onion",
+                "potato"
+            ],
+            "true_levels": 3,
+            "variant_candidates": {
+                "pot.": {
+                    "count": 22,
+                    "normalized": "pot",
+                    "suggested_category": "potato"
+                },
+                "oni.": {
+                    "count": 9,
+                    "normalized": "oni",
+                    "suggested_category": "onion"
+                },
+                "app.": {
+                    "count": 1,
+                    "normalized": "app",
+                    "suggested_category": "apple"
+                }
+            }
+        },
+        "chamber": {
+            "raw_unique_count": 3,
+            "clean_reference_categories": [
+                "chamber 1",
+                "chamber 2",
+                "chamber 3"
+            ],
+            "true_levels": 3,
+            "variant_candidates": {}
+        }
+    }
+}

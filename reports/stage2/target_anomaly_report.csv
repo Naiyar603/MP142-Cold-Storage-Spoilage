@@ -1,0 +1,15 @@
+dataset,record_id,original_value,divided_by_10,possible_x10_error,decision
+train,R00055,100.3,10.03,True,corrected_x10
+train,R00118,80.3,8.03,True,corrected_x10
+train,R00136,84.5,8.45,True,corrected_x10
+train,R00164,40.6,4.0600000000000005,True,corrected_x10
+train,R00276,98.2,9.82,True,corrected_x10
+train,R00286,68.2,6.82,True,corrected_x10
+train,R00309,54.9,5.49,True,corrected_x10
+train,R00459,73.3,7.33,True,corrected_x10
+train,R00508,58.3,5.83,True,corrected_x10
+train,R00625,39.2,3.9200000000000004,True,corrected_x10
+train,R00759,78.0,7.8,True,corrected_x10
+train,R00769,91.2,9.120000000000001,True,corrected_x10
+train,R00818,89.6,8.959999999999999,True,corrected_x10
+train,R00918,80.5,8.05,True,corrected_x10

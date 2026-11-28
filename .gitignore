@@ -1,20 +1,31 @@
-
-# Python environment
+# Python environments
 MP142.env/
 venv/
+.env
+
+# Python cache
 __pycache__/
 *.py[cod]
+.pytest_cache/
 
 # Jupyter
 .ipynb_checkpoints/
 
-# Temporary files
+# Logs
 *.log
-.env
 
-# MLflow artifacts
+# Data
+data/raw/
+data/processed/
+
+# MLflow
 mlruns/
 mlartifacts/
+mlflow.db
 
-# DVC cache
-.dvc/cache/
+# Generated predictions
+predictions/
+
+# Temporary files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,12 @@
+Ab Stage 1 ke saare commands ek jagah:
+File	Command
+
+data_validation.py	= python -m src.mp142.stage1.data_validation
+
+audit.py =	python -m src.mp142.stage1.audit
+
+completion.py = python -m src.mp142.stage1.completion
+
+eda.py = python -m src.mp142.stage1.eda
+
+Tests = python -m pytest -v

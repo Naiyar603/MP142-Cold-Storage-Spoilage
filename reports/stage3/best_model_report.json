@@ -1,0 +1,27 @@
+{
+    "stage": "stage3",
+    "champion_model": "Linear_Regression",
+    "run_id": "d38654eb698241f39176f494757a38af",
+    "validation_metrics": {
+        "MAE": 2.4190516317843738,
+        "RMSE": 3.126694886431654,
+        "R2": 0.25401453326424916,
+        "MAPE": 17.02846049012273
+    },
+    "features": [
+        "storage_days",
+        "temp_set_c",
+        "humidity_pct",
+        "power_cuts_hours",
+        "bag_weight_kg",
+        "door_openings_per_day",
+        "month",
+        "day_of_week",
+        "day_of_year",
+        "crop",
+        "chamber"
+    ],
+    "target": "spoilage_pct",
+    "training_rows": 1000,
+    "validation_rows": 300
+}

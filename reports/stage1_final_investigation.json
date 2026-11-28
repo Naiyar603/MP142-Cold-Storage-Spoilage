@@ -1,0 +1,209 @@
+{
+    "dataset_sizes": {
+        "train": 1030,
+        "later": 300,
+        "holdout": 250
+    },
+    "leakage": {
+        "train_features": [
+            "bag_weight_kg",
+            "chamber",
+            "crop",
+            "date",
+            "door_openings_per_day",
+            "humidity_pct",
+            "power_cuts_hours",
+            "record_id",
+            "storage_days",
+            "temp_set_c"
+        ],
+        "holdout_features": [
+            "bag_weight_kg",
+            "chamber",
+            "crop",
+            "date",
+            "door_openings_per_day",
+            "humidity_pct",
+            "power_cuts_hours",
+            "record_id",
+            "storage_days",
+            "temp_set_c"
+        ],
+        "train_only_columns": [],
+        "holdout_only_columns": [],
+        "feature_schema_match": true,
+        "semantic_leakage_review_required": true
+    },
+    "unit_mixup_candidates": [],
+    "sentinel_values": {},
+    "duplicates": {
+        "duplicate_rows_including_original": 60,
+        "extra_duplicate_rows": 30
+    },
+    "stuck_sensor_candidates": [
+        {
+            "column": "door_openings_per_day",
+            "chamber": "Chamber 1",
+            "value": 3.0,
+            "rows": 40,
+            "start_date": "2026-05-09",
+            "end_date": "2026-05-23",
+            "duration_days": 14
+        },
+        {
+            "column": "door_openings_per_day",
+            "chamber": "Chamber 2",
+            "value": 3.0,
+            "rows": 20,
+            "start_date": "2026-05-09",
+            "end_date": "2026-05-23",
+            "duration_days": 14
+        },
+        {
+            "column": "door_openings_per_day",
+            "chamber": "Chamber 3",
+            "value": 3.0,
+            "rows": 26,
+            "start_date": "2026-05-12",
+            "end_date": "2026-05-23",
+            "duration_days": 11
+        }
+    ],
+    "target_typos": {
+        "above_30_count": 14,
+        "negative_count": 0,
+        "candidate_records": [
+            {
+                "record_id": "R00055",
+                "spoilage_pct": 100.3,
+                "value_divided_by_10": 10.03,
+                "possible_x10_pattern": true
+            },
+            {
+                "record_id": "R00118",
+                "spoilage_pct": 80.3,
+                "value_divided_by_10": 8.03,
+                "possible_x10_pattern": true
+            },
+            {
+                "record_id": "R00136",
+                "spoilage_pct": 84.5,
+                "value_divided_by_10": 8.45,
+                "possible_x10_pattern": true
+            },
+            {
+                "record_id": "R00164",
+                "spoilage_pct": 40.6,
+                "value_divided_by_10": 4.0600000000000005,
+                "possible_x10_pattern": true
+            },
+            {
+                "record_id": "R00276",
+                "spoilage_pct": 98.2,
+                "value_divided_by_10": 9.82,
+                "possible_x10_pattern": true
+            },
+            {
+                "record_id": "R00286",
+                "spoilage_pct": 68.2,
+                "value_divided_by_10": 6.82,
+                "possible_x10_pattern": true
+            },
+            {
+                "record_id": "R00309",
+                "spoilage_pct": 54.9,
+                "value_divided_by_10": 5.49,
+                "possible_x10_pattern": true
+            },
+            {
+                "record_id": "R00459",
+                "spoilage_pct": 73.3,
+                "value_divided_by_10": 7.33,
+                "possible_x10_pattern": true
+            },
+            {
+                "record_id": "R00508",
+                "spoilage_pct": 58.3,
+                "value_divided_by_10": 5.83,
+                "possible_x10_pattern": true
+            },
+            {
+                "record_id": "R00625",
+                "spoilage_pct": 39.2,
+                "value_divided_by_10": 3.9200000000000004,
+                "possible_x10_pattern": true
+            },
+            {
+                "record_id": "R00759",
+                "spoilage_pct": 78.0,
+                "value_divided_by_10": 7.8,
+                "possible_x10_pattern": true
+            },
+            {
+                "record_id": "R00769",
+                "spoilage_pct": 91.2,
+                "value_divided_by_10": 9.120000000000001,
+                "possible_x10_pattern": true
+            },
+            {
+                "record_id": "R00818",
+                "spoilage_pct": 89.6,
+                "value_divided_by_10": 8.959999999999999,
+                "possible_x10_pattern": true
+            },
+            {
+                "record_id": "R00918",
+                "spoilage_pct": 80.5,
+                "value_divided_by_10": 8.05,
+                "possible_x10_pattern": true
+            }
+        ]
+    },
+    "category_variants": {
+        "train": {
+            "column": "crop",
+            "raw_levels": [
+                " apple",
+                " onion",
+                " potato",
+                "APPLE",
+                "Apple",
+                "ONION",
+                "Onion",
+                "POTATO",
+                "Potato",
+                "app.",
+                "apple",
+                "apple ",
+                "oni.",
+                "onion",
+                "onion ",
+                "pot.",
+                "potato",
+                "potato "
+            ],
+            "raw_count": 18,
+            "normalized_levels": [
+                "apple",
+                "onion",
+                "potato"
+            ],
+            "normalized_count": 3
+        },
+        "later": {
+            "column": "crop",
+            "raw_levels": [
+                "apple",
+                "onion",
+                "potato"
+            ],
+            "raw_count": 3,
+            "normalized_levels": [
+                "apple",
+                "onion",
+                "potato"
+            ],
+            "normalized_count": 3
+        }
+    }
+}

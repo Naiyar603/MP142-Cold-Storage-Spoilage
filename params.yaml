@@ -1,0 +1,31 @@
+random_state: 42
+
+target:
+  name: spoilage_pct
+
+features:
+  numerical:
+    - storage_days
+    - temp_set_c
+    - humidity_pct
+    - power_cuts_hours
+    - bag_weight_kg
+    - door_openings_per_day
+    - month
+    - day_of_week
+    - day_of_year
+
+  categorical:
+    - crop
+    - chamber
+
+training:
+  cv_folds: 5
+  scoring: neg_mean_absolute_error
+
+evaluation:
+  metrics:
+    - MAE
+    - RMSE
+    - R2
+    - MAPE
