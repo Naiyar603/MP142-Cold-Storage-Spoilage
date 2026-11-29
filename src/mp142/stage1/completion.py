@@ -2,6 +2,7 @@
 from pathlib import Path
 import json
 
+import numpy as np
 import pandas as pd
 
 
@@ -62,24 +63,26 @@ def verify_leakage(train, holdout):
 # --------------------------------------------------
 
 def verify_unit_mixup(train):
+    """Screen finite, nonzero chamber medians for 10x and 100x differences."""
     candidates = []
+    if "chamber" not in train.columns:
+        return candidates
 
     for col in NUMERIC_FEATURES:
         if col not in train.columns:
             continue
 
-        medians = train.groupby("chamber")[col].median()
+        values = pd.to_numeric(train[col], errors="coerce")
+        values = values.where(np.isfinite(values))
+        medians = values.groupby(train["chamber"]).median()
+        medians = medians[np.isfinite(medians) & medians.ne(0)]
 
         for i, chamber_a in enumerate(medians.index):
             for chamber_b in medians.index[i + 1:]:
                 a = medians[chamber_a]
                 b = medians[chamber_b]
 
-                if a == 0 or b == 0:
-                    continue
-
-                ratio = max(a, b) / min(a, b)
-
+                ratio = float(max(a, b)) / float(min(a, b))
                 if 9 <= ratio <= 11 or 99 <= ratio <= 101:
                     candidates.append({
                         "column": col,
@@ -98,10 +101,12 @@ def verify_unit_mixup(train):
 # --------------------------------------------------
 
 def verify_sentinels(train):
+    """Count numeric sentinels, including strings that represent those numbers."""
     results = {}
 
-    for col in train.select_dtypes(include="number").columns:
-        counts = train[col].value_counts()
+    for col, column in train.items():
+        values = pd.to_numeric(column, errors="coerce")
+        counts = values[values.isin(SENTINEL_VALUES)].value_counts()
 
         found = {
             str(value): int(counts[value])

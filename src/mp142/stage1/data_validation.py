@@ -1,5 +1,6 @@
 
 from pathlib import Path
+import csv
 import pandas as pd
 import numpy as np
 import json
@@ -67,11 +68,19 @@ VALUE_RANGES = {
 }
 
 
+def _report_value(value):
+    """Represent infinities as strings so report samples are valid JSON."""
+    if isinstance(value, (float, np.floating)) and np.isinf(value):
+        return "Infinity" if value > 0 else "-Infinity"
+    return value
+
+
 # =========================================================
 # LOAD DATA
 # =========================================================
 
 def load_datasets():
+    """Load the splits while retaining duplicate CSV header names."""
 
     required_files = [
         TRAIN_PATH,
@@ -85,11 +94,16 @@ def load_datasets():
                 f"Dataset not found: {file_path}"
             )
 
-    train = pd.read_csv(TRAIN_PATH)
-    later = pd.read_csv(LATER_PATH)
-    holdout = pd.read_csv(HOLDOUT_PATH)
-
-    return train, later, holdout
+    datasets = []
+    for file_path in required_files:
+        dataset = pd.read_csv(file_path)
+        with file_path.open(encoding="utf-8-sig", newline="") as file:
+            header = next(row for row in csv.reader(file) if row)
+        # Pandas suffixes duplicate names when it reads a CSV.
+        if len(set(header)) < len(header):
+            dataset.columns = header
+        datasets.append(dataset)
+    return tuple(datasets)
 
 
 # =========================================================
@@ -97,8 +111,10 @@ def load_datasets():
 # =========================================================
 
 def validate_schema(df, expected_columns):
+    """Report missing, unexpected, and duplicate column names."""
 
     actual_columns = df.columns.tolist()
+    duplicate_columns = df.columns[df.columns.duplicated()].unique().tolist()
 
     missing_columns = [
         column
@@ -117,9 +133,11 @@ def validate_schema(df, expected_columns):
         "actual_columns": actual_columns,
         "missing_columns": missing_columns,
         "unexpected_columns": unexpected_columns,
+        "duplicate_columns": duplicate_columns,
         "schema_valid": (
             len(missing_columns) == 0
             and len(unexpected_columns) == 0
+            and not duplicate_columns
         ),
     }
 
@@ -129,30 +147,33 @@ def validate_schema(df, expected_columns):
 # =========================================================
 
 def validate_missing_values(df):
+    """Count all missing cells and summarize the first occurrence of each name."""
 
     missing_count = df.isna().sum()
 
     missing_percentage = (
-        df.isna().mean() * 100
+        df.isna().mean().fillna(0) * 100
     ).round(2)
 
     report = {}
 
-    for column in df.columns:
+    for position, column in enumerate(df.columns):
+        if column in report:
+            continue
 
         report[column] = {
             "missing_count": int(
-                missing_count[column]
+                missing_count.iloc[position]
             ),
             "missing_percentage": float(
-                missing_percentage[column]
+                missing_percentage.iloc[position]
             ),
         }
 
     return {
         "column_report": report,
         "total_missing_cells": int(
-            df.isna().sum().sum()
+            missing_count.sum()
         ),
     }
 
@@ -162,6 +183,7 @@ def validate_missing_values(df):
 # =========================================================
 
 def validate_duplicates(df):
+    """Check complete rows and the first record ID column for duplicates."""
 
     exact_duplicates = int(
         df.duplicated().sum()
@@ -172,16 +194,17 @@ def validate_duplicates(df):
 
     if "record_id" in df.columns:
 
-        duplicate_mask = df["record_id"].duplicated(
+        record_ids = df.loc[:, df.columns == "record_id"].iloc[:, 0]
+        duplicate_mask = record_ids.duplicated(
             keep=False
         )
 
         duplicate_ids = int(
-            df["record_id"].duplicated().sum()
+            record_ids.duplicated().sum()
         )
 
         duplicate_id_values = (
-            df.loc[duplicate_mask, "record_id"]
+            record_ids[duplicate_mask]
             .dropna()
             .unique()
             .tolist()
@@ -190,7 +213,7 @@ def validate_duplicates(df):
     return {
         "exact_duplicate_rows": exact_duplicates,
         "duplicate_record_id_count": duplicate_ids,
-        "duplicate_record_ids": duplicate_id_values,
+        "duplicate_record_ids": [_report_value(value) for value in duplicate_id_values],
     }
 
 
@@ -241,6 +264,7 @@ def validate_data_types(df):
 # =========================================================
 
 def validate_ranges(df):
+    """Count non-numeric, infinite, and out-of-range entries in expected columns."""
 
     report = {}
 
@@ -251,31 +275,28 @@ def validate_ranges(df):
 
         lower, upper = limits
 
-        values = pd.to_numeric(
-            df[column],
-            errors="coerce"
-        )
+        original = df[column]
+        values = pd.to_numeric(original, errors="coerce")
+        non_numeric = original.notna() & values.isna()
+        infinite = values.isin([np.inf, -np.inf])
+        out_of_range = ((values < lower) | (values > upper)) & ~infinite
+        invalid = non_numeric | infinite | out_of_range
 
-        invalid_mask = (
-            (values < lower)
-            | (values > upper)
-        )
-
-        invalid_values = values[invalid_mask]
-
-        if not invalid_values.empty:
+        if invalid.any():
+            sample = values.astype(object).where(~non_numeric, original)
 
             report[column] = {
                 "expected_range": [
                     lower,
                     upper
                 ],
-                "invalid_count": int(
-                    invalid_values.shape[0]
-                ),
-                "sample_values": (
-                    invalid_values.head(10).tolist()
-                ),
+                "invalid_count": int(invalid.sum()),
+                "non_numeric_count": int(non_numeric.sum()),
+                "infinite_count": int(infinite.sum()),
+                "out_of_range_count": int(out_of_range.sum()),
+                "sample_values": [
+                    _report_value(value) for value in sample[invalid].head(10).tolist()
+                ],
             }
 
     return report
@@ -286,6 +307,7 @@ def validate_ranges(df):
 # =========================================================
 
 def validate_categories(df):
+    """List distinct non-missing category values in a JSON-safe form."""
 
     report = {}
 
@@ -303,7 +325,7 @@ def validate_categories(df):
 
         report[column] = {
             "unique_count": len(values),
-            "unique_values": values,
+            "unique_values": [_report_value(value) for value in values],
         }
 
     return report
@@ -350,6 +372,7 @@ def validate_dates(df):
 # =========================================================
 
 def numeric_summary(df):
+    """Summarize finite numeric data and use null for undefined statistics."""
 
     numeric_data = df.select_dtypes(
         include=np.number
@@ -358,9 +381,9 @@ def numeric_summary(df):
     if numeric_data.empty:
         return {}
 
-    summary = numeric_data.describe().round(4)
+    summary = numeric_data.where(np.isfinite(numeric_data)).describe().round(4)
 
-    return summary.to_dict()
+    return summary.astype(object).where(np.isfinite(summary), None).to_dict()
 
 
 # =========================================================
@@ -372,6 +395,8 @@ def validate_dataset(
     dataset_name,
     expected_columns
 ):
+    """Use the first column for checks keyed by name when a name repeats."""
+    named_columns = df.loc[:, ~df.columns.duplicated()]
 
     return {
         "dataset_name": dataset_name,
@@ -388,19 +413,19 @@ def validate_dataset(
             df
         ),
         "data_types": validate_data_types(
-            df
+            named_columns
         ),
         "range_issues": validate_ranges(
-            df
+            named_columns
         ),
         "categories": validate_categories(
-            df
+            named_columns
         ),
         "dates": validate_dates(
-            df
+            named_columns
         ),
         "numeric_summary": numeric_summary(
-            df
+            named_columns
         ),
     }
 
@@ -410,6 +435,7 @@ def validate_dataset(
 # =========================================================
 
 def run_validation():
+    """Validate each split and write the JSON report."""
 
     train, later, holdout = load_datasets()
 
@@ -468,7 +494,8 @@ def run_validation():
             results,
             file,
             indent=4,
-            default=str
+            default=str,
+            allow_nan=False
         )
 
     print("=" * 60)
