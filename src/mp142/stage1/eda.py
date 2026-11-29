@@ -5,23 +5,28 @@ import pandas as pd
 import matplotlib.pyplot as plt
 
 
+# Define the root directory of the project using the current file location.
 ROOT = Path(__file__).resolve().parents[3]
 
+# Possible locations where the training dataset may be stored.
 DATA_CANDIDATES = [
     ROOT / "data" / "raw" / "train.csv",
     ROOT / "data" / "train.csv",
 ]
 
+# Directories used to store EDA reports and generated plots.
 REPORT_DIR = ROOT / "reports" / "eda"
 PLOT_DIR = REPORT_DIR / "plots"
 
 
 def load_train_data():
+    # Check each candidate path and load the dataset if it exists.
     for path in DATA_CANDIDATES:
         if path.exists():
             print(f"Loading dataset: {path}")
             return pd.read_csv(path)
 
+    # Raise an error with all checked locations if the dataset is missing.
     raise FileNotFoundError(
         "train.csv not found. Checked:\n"
         + "\n".join(str(p) for p in DATA_CANDIDATES)
@@ -29,6 +34,7 @@ def load_train_data():
 
 
 def basic_overview(df):
+    # Display the basic structure and quality of the dataset.
     print("\n" + "=" * 60)
     print("1. DATASET OVERVIEW")
     print("=" * 60)
@@ -42,6 +48,7 @@ def basic_overview(df):
     print("\nData Types:")
     print(df.dtypes)
 
+    # Identify missing values and summarize numerical features.
     print("\nMissing Values:")
     print(df.isnull().sum())
 
@@ -50,6 +57,7 @@ def basic_overview(df):
 
 
 def categorical_analysis(df):
+    # Analyze the distribution of important categorical features.
     print("\n" + "=" * 60)
     print("2. CATEGORICAL ANALYSIS")
     print("=" * 60)
@@ -61,6 +69,7 @@ def categorical_analysis(df):
 
 
 def spoilage_analysis(df):
+    # Study the target variable to understand spoilage patterns.
     print("\n" + "=" * 60)
     print("3. TARGET ANALYSIS: SPOILAGE_PCT")
     print("=" * 60)
@@ -71,6 +80,7 @@ def spoilage_analysis(df):
         print("Target column not found.")
         return
 
+    # Calculate descriptive statistics for the spoilage percentage.
     print("\nTarget Statistics:")
     print(df[target].describe().round(2))
 
@@ -90,6 +100,7 @@ def spoilage_analysis(df):
             .round(2)
         )
 
+    # Compare average spoilage across combinations of crops and chambers.
     if {"crop", "chamber"}.issubset(df.columns):
         print("\nSpoilage by Crop and Chamber:")
         print(
@@ -103,6 +114,7 @@ def spoilage_analysis(df):
 
 
 def correlation_analysis(df):
+    # Examine relationships between numerical features.
     print("\n" + "=" * 60)
     print("4. CORRELATION ANALYSIS")
     print("=" * 60)
@@ -114,6 +126,7 @@ def correlation_analysis(df):
     print("\nCorrelation Matrix:")
     print(correlation.round(2))
 
+    # Display features most positively or negatively correlated with spoilage.
     if "spoilage_pct" in correlation.columns:
         print("\nCorrelation with Spoilage:")
         print(
@@ -126,6 +139,7 @@ def correlation_analysis(df):
 
 
 def date_analysis(df):
+    # Analyze the time period covered by the dataset.
     print("\n" + "=" * 60)
     print("5. DATE ANALYSIS")
     print("=" * 60)
@@ -136,12 +150,14 @@ def date_analysis(df):
 
     temp = df.copy()
 
+    # Convert date values into datetime format for time-based analysis.
     temp["date"] = pd.to_datetime(temp["date"], errors="coerce")
 
     print("\nDate Range:")
     print("Start:", temp["date"].min())
     print("End:", temp["date"].max())
 
+    # Count the number of records available in each month.
     print("\nRecords per Month:")
     monthly_counts = (
         temp.groupby(temp["date"].dt.to_period("M"))
@@ -152,6 +168,7 @@ def date_analysis(df):
 
 
 def save_plots(df):
+    # Generate visualizations to understand feature distributions and patterns.
     print("\n" + "=" * 60)
     print("6. GENERATING VISUALIZATIONS")
     print("=" * 60)
@@ -216,7 +233,7 @@ def save_plots(df):
         plt.savefig(PLOT_DIR / "spoilage_by_chamber.png")
         plt.close()
 
-    # Correlation heatmap
+    # Correlation heatmap for numerical features.
     numeric_df = df.select_dtypes(include="number")
 
     if len(numeric_df.columns) >= 2:
@@ -243,7 +260,7 @@ def save_plots(df):
         plt.savefig(PLOT_DIR / "correlation_heatmap.png")
         plt.close()
 
-    # Monthly spoilage trend
+    # Analyze how average spoilage changes over different months.
     if {"date", "spoilage_pct"}.issubset(df.columns):
         temp = df.copy()
         temp["date"] = pd.to_datetime(temp["date"], errors="coerce")
@@ -272,19 +289,23 @@ def save_plots(df):
 
 
 def save_summary(df):
+    # Ensure the report directory exists before saving the summary.
     REPORT_DIR.mkdir(parents=True, exist_ok=True)
 
     summary_path = REPORT_DIR / "numerical_summary.csv"
 
+    # Export descriptive statistics into a CSV report.
     df.describe().to_csv(summary_path)
 
     print(f"\nNumerical summary saved: {summary_path}")
 
 
 def run_eda():
+    # Create output directories before starting exploratory data analysis.
     REPORT_DIR.mkdir(parents=True, exist_ok=True)
     PLOT_DIR.mkdir(parents=True, exist_ok=True)
 
+    # Execute all EDA operations in the required sequence.
     df = load_train_data()
 
     basic_overview(df)
@@ -300,9 +321,6 @@ def run_eda():
     print("=" * 60)
 
 
+# Run the EDA pipeline when this module is executed directly.
 if __name__ == "__main__":
     run_eda()
-
-
-
-"python -m src.mp142.stage1.eda"
