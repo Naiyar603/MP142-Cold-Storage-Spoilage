@@ -146,45 +146,34 @@ The data was not assumed to be clean simply because null values were absent. The
 
 ---
 
-## Stage 2 – Data Cleaning and Preparation
+### Stage 2 – Data Cleaning, Anomaly Investigation & Feature Engineering
 
-### Goal
-Create a reliable training dataset while preserving the original raw data.
+The raw datasets undergo a structured cleaning and validation pipeline.
 
-### Cleaning actions
-- Removed exact duplicate rows.
-- Corrected the identified target values with the approximately 10× scale error.
-- Marked the stuck sensor interval as missing and imputed using the median of the same chamber.
-- Normalized crop labels into consistent categories.
-- Kept only features available at prediction time.
-- Saved the processed dataset separately from the original data.
+**Data cleaning operations:**
+- Remove exact duplicate records.
+- Investigate suspicious target values above 30 and apply the suspected ×10 correction rule where the corrected value falls within the valid range.
+- Preserve original target values in a separate `spoilage_original` column for traceability.
+- Normalize inconsistent crop labels into three canonical categories: `potato`, `onion`, and `apple`.
+- Convert date columns into datetime format while preserving chronological information.
 
-### Cleaning workflow
+**Sensor anomaly investigation:**
+- Detect potentially stuck sensors by identifying repeated sensor readings across consecutive dates.
+- Record the chamber, sensor, constant value, affected rows, and date interval in a sensor investigation report.
+- Flag suspicious readings for investigation without automatically modifying sensor values.
 
-```text
-Raw train.csv
-     |
-Schema & quality checks
-     |
-Remove exact duplicates
-     |
-Correct identified target-scale errors
-     |
-Handle stuck sensor readings
-     |
-Normalize crop categories
-     |
-Revalidate cleaned data
-     |
-train_clean.csv
-```
+**Feature engineering and validation:**
+- Retain the eight approved prediction input features.
+- Do not create date-derived model features.
+- Validate missing values, duplicate rows, crop categories, and target ranges.
 
-### Output
-- Cleaned training dataset: `data/processed/train_clean.csv`
-- Original data remains preserved under the raw-data directory.
-
-The cleaning process is designed to be repeatable instead of relying on manual spreadsheet edits.
-
+**Outputs:**
+- `data/processed/train_clean.csv`
+- `data/processed/later_clean.csv`
+- `data/processed/holdout_clean.csv`
+- `reports/stage2/stage2_cleaning_report.json`
+- `reports/stage2/target_anomaly_report.csv`
+- `reports/stage2/sensor_investigation_report.csv`
 ---
 
 ## Stage 3 – Model Development and Evaluation
