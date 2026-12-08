@@ -1,0 +1,53 @@
+group_id: G260
+problem_id: MP142
+data_issues:
+  leaking_column:
+    present: false
+    column: null
+  unit_mixup:
+    present: false
+    column: null
+    group_value: null
+    factor: null
+  sentinel_value:
+    present: false
+    column: null
+    value: null
+    count: null
+  duplicate_rows:
+    present: true
+    count: 30
+  stuck_sensor:
+    present: true
+    column: door_openings_per_day
+    start_date: '2026-05-09'
+    end_date: '2026-05-23'
+  target_typos:
+    present: true
+    count: 14
+  spelling_variants:
+    present: true
+    column: crop
+    true_levels: 3
+tracking:
+  experiment_name: MP142_Cold_Storage_Spoilage
+  best_run_id: ea10052efe6c4fecad73dd6c9af79644
+  registered_model_name: MP142_Cold_Storage_Spoilage
+  champion_version: 2
+monitoring:
+  psi:
+    storage_days: 0.0327472385631651
+    temp_set_c: 0.025776311848446753
+    humidity_pct: 0.04555127509816835
+    power_cuts_hours: 6.8196348556568225
+    bag_weight_kg: 0.06002031674298268
+    door_openings_per_day: 0.16123020628745688
+  most_drifted_feature: power_cuts_hours
+  mae_by_group:
+    Chamber 1: 3.9992193895368127
+    Chamber 2: 1.0648206455858935
+    Chamber 3: 0.8689292541229375
+  worst_served_group: Chamber 1
+  mae_v1_on_check: 2.2018699225336995
+  mae_v2_on_check: 1.4028769920525486
+  decision: promote

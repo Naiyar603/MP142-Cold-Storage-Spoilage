@@ -1,0 +1,278 @@
+{
+    "dataset_shapes": {
+        "train": [
+            1030,
+            11
+        ],
+        "later": [
+            300,
+            11
+        ],
+        "holdout": [
+            250,
+            10
+        ]
+    },
+    "leakage": {
+        "train_only_columns": [],
+        "holdout_only_columns": [],
+        "correlations_with_target": {
+            "power_cuts_hours": 0.26257478471354767,
+            "bag_weight_kg": -0.1334973247335975,
+            "humidity_pct": 0.10056760004702446,
+            "temp_set_c": 0.08519774667269607,
+            "door_openings_per_day": 0.029207646890820598,
+            "storage_days": 0.025864361715779088
+        }
+    },
+    "unit_mixup": [
+        {
+            "chamber": "Chamber 1",
+            "storage_days_min": 6,
+            "storage_days_mean": 88.541841,
+            "storage_days_max": 180,
+            "temp_set_c_min": 1.0,
+            "temp_set_c_mean": 5.4159,
+            "temp_set_c_max": 10.0,
+            "humidity_pct_min": 70,
+            "humidity_pct_mean": 83.962343,
+            "humidity_pct_max": 98,
+            "power_cuts_hours_min": 0.0,
+            "power_cuts_hours_mean": 30.720711,
+            "power_cuts_hours_max": 60.0,
+            "bag_weight_kg_min": 40.0,
+            "bag_weight_kg_mean": 49.981381,
+            "bag_weight_kg_max": 60.0,
+            "door_openings_per_day_min": 0,
+            "door_openings_per_day_mean": 18.424686,
+            "door_openings_per_day_max": 40
+        },
+        {
+            "chamber": "Chamber 2",
+            "storage_days_min": 5,
+            "storage_days_mean": 95.813492,
+            "storage_days_max": 180,
+            "temp_set_c_min": 1.0,
+            "temp_set_c_mean": 5.735317,
+            "temp_set_c_max": 9.9,
+            "humidity_pct_min": 70,
+            "humidity_pct_mean": 84.198413,
+            "humidity_pct_max": 98,
+            "power_cuts_hours_min": 0.1,
+            "power_cuts_hours_mean": 29.063492,
+            "power_cuts_hours_max": 59.8,
+            "bag_weight_kg_min": 40.1,
+            "bag_weight_kg_mean": 49.913492,
+            "bag_weight_kg_max": 59.9,
+            "door_openings_per_day_min": 0,
+            "door_openings_per_day_mean": 17.742063,
+            "door_openings_per_day_max": 40
+        },
+        {
+            "chamber": "Chamber 3",
+            "storage_days_min": 5,
+            "storage_days_mean": 90.103333,
+            "storage_days_max": 178,
+            "temp_set_c_min": 1.0,
+            "temp_set_c_mean": 5.499333,
+            "temp_set_c_max": 10.0,
+            "humidity_pct_min": 70,
+            "humidity_pct_mean": 83.736667,
+            "humidity_pct_max": 98,
+            "power_cuts_hours_min": 0.2,
+            "power_cuts_hours_mean": 30.802333,
+            "power_cuts_hours_max": 59.9,
+            "bag_weight_kg_min": 40.1,
+            "bag_weight_kg_mean": 49.582333,
+            "bag_weight_kg_max": 60.0,
+            "door_openings_per_day_min": 0,
+            "door_openings_per_day_mean": 18.88,
+            "door_openings_per_day_max": 40
+        }
+    ],
+    "sentinels": {},
+    "duplicates": {
+        "extra_duplicate_rows": 30,
+        "repeated_record_ids": {
+            "R00037": 2,
+            "R00052": 2,
+            "R00106": 2,
+            "R00108": 2,
+            "R00225": 2,
+            "R00236": 2,
+            "R00252": 2,
+            "R00311": 2,
+            "R00388": 2,
+            "R00406": 2,
+            "R00409": 2,
+            "R00438": 2,
+            "R00504": 2,
+            "R00549": 2,
+            "R00568": 2,
+            "R00620": 2,
+            "R00634": 2,
+            "R00642": 2,
+            "R00657": 2,
+            "R00660": 2,
+            "R00674": 2,
+            "R00706": 2,
+            "R00726": 2,
+            "R00775": 2,
+            "R00806": 2,
+            "R00809": 2,
+            "R00817": 2,
+            "R00847": 2,
+            "R00858": 2,
+            "R00981": 2
+        }
+    },
+    "stuck_sensor_candidates": [
+        {
+            "chamber": "Chamber 1",
+            "column": "door_openings_per_day",
+            "value": 3.0,
+            "rows": 40,
+            "start_date": "2026-05-09",
+            "end_date": "2026-05-23",
+            "duration_days": 14
+        },
+        {
+            "chamber": "Chamber 2",
+            "column": "door_openings_per_day",
+            "value": 3.0,
+            "rows": 20,
+            "start_date": "2026-05-09",
+            "end_date": "2026-05-23",
+            "duration_days": 14
+        },
+        {
+            "chamber": "Chamber 3",
+            "column": "door_openings_per_day",
+            "value": 3.0,
+            "rows": 26,
+            "start_date": "2026-05-12",
+            "end_date": "2026-05-23",
+            "duration_days": 11
+        }
+    ],
+    "target_typos": {
+        "candidate_count": 14,
+        "candidate_records": [
+            {
+                "record_id": "R00055",
+                "spoilage_pct": 100.3,
+                "possible_corrected_value": 10.03
+            },
+            {
+                "record_id": "R00118",
+                "spoilage_pct": 80.3,
+                "possible_corrected_value": 8.03
+            },
+            {
+                "record_id": "R00136",
+                "spoilage_pct": 84.5,
+                "possible_corrected_value": 8.45
+            },
+            {
+                "record_id": "R00164",
+                "spoilage_pct": 40.6,
+                "possible_corrected_value": 4.0600000000000005
+            },
+            {
+                "record_id": "R00276",
+                "spoilage_pct": 98.2,
+                "possible_corrected_value": 9.82
+            },
+            {
+                "record_id": "R00286",
+                "spoilage_pct": 68.2,
+                "possible_corrected_value": 6.82
+            },
+            {
+                "record_id": "R00309",
+                "spoilage_pct": 54.9,
+                "possible_corrected_value": 5.49
+            },
+            {
+                "record_id": "R00459",
+                "spoilage_pct": 73.3,
+                "possible_corrected_value": 7.33
+            },
+            {
+                "record_id": "R00508",
+                "spoilage_pct": 58.3,
+                "possible_corrected_value": 5.83
+            },
+            {
+                "record_id": "R00625",
+                "spoilage_pct": 39.2,
+                "possible_corrected_value": 3.9200000000000004
+            },
+            {
+                "record_id": "R00759",
+                "spoilage_pct": 78.0,
+                "possible_corrected_value": 7.8
+            },
+            {
+                "record_id": "R00769",
+                "spoilage_pct": 91.2,
+                "possible_corrected_value": 9.120000000000001
+            },
+            {
+                "record_id": "R00818",
+                "spoilage_pct": 89.6,
+                "possible_corrected_value": 8.959999999999999
+            },
+            {
+                "record_id": "R00918",
+                "spoilage_pct": 80.5,
+                "possible_corrected_value": 8.05
+            }
+        ]
+    },
+    "spelling_variants": {
+        "crop": {
+            "training_levels": 18,
+            "later_levels": 3,
+            "training_counts": {
+                "potato": 466,
+                "onion": 319,
+                "apple": 90,
+                "pot.": 22,
+                "potato ": 19,
+                "Potato": 19,
+                "POTATO": 16,
+                " potato": 12,
+                " onion": 12,
+                "onion ": 12,
+                "ONION": 11,
+                "oni.": 9,
+                "Onion": 9,
+                "APPLE": 5,
+                " apple": 4,
+                "Apple": 2,
+                "apple ": 2,
+                "app.": 1
+            },
+            "later_counts": {
+                "potato": 180,
+                "onion": 93,
+                "apple": 27
+            }
+        },
+        "chamber": {
+            "training_levels": 3,
+            "later_levels": 3,
+            "training_counts": {
+                "Chamber 1": 478,
+                "Chamber 3": 300,
+                "Chamber 2": 252
+            },
+            "later_counts": {
+                "Chamber 1": 144,
+                "Chamber 3": 87,
+                "Chamber 2": 69
+            }
+        }
+    }
+}

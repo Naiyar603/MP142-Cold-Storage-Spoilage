@@ -1,4 +1,23 @@
+## Team Information
+
+- **Group ID:** G260
+- **Problem ID:** MP142
+- **Project:** Cold Storage Spoilage (Patna)
+- **Faculty:** Yadit Kumar
+- **Batch:** 6
+
+### Team Members
+
+| Enrolment Number | Name |
+|---|---|
+| S24CSEU0614 | AadityaGoel |
+| S24CSEU0562 | SreeyaAnne |
+| S24CSEU0639 | KartikaySingh |
+| S24CSEU2416 | Shreyasingh |
+| S24CSEU0603 | NaiyarAzam |
 # MP142 – Cold Storage Spoilage Prediction (Patna)
+
+
 
 > An end-to-end Machine Learning and MLOps project to estimate agricultural produce spoilage in cold-storage conditions and demonstrate a workflow from data validation to model serving, monitoring, and candidate retraining.
 
@@ -610,6 +629,7 @@ Monitoring endpoints require the request fields defined in the API schemas. Refe
 
 This project was developed collaboratively by the five members of **Group G260 – Cold Storage Spoilage** listed in the Project Team section above.
 
+**Programme:** B.Tech CSE
 **Project:** MP142 – Cold Storage Spoilage Prediction (Patna)
 
 GitHub Repository: [MP142-Cold-Storage-Spoilage](https://github.com/Naiyar603/MP142-Cold-Storage-Spoilage)

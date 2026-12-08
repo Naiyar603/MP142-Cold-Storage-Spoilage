@@ -258,36 +258,25 @@ def investigate_stuck_sensors(df, dataset_name):
 # 6. FEATURE ENGINEERING
 # ============================================================
 
+
 def create_features(df):
     """
-    Create date-based features.
+    Normalize the crop category while preserving the original
+    date column for chronological monitoring and retraining.
 
-    Features:
-        month
-        day_of_week
-        day_of_year
-
-    Original date column is preserved.
+    The prediction model uses only the eight client-approved
+    input features. No date-derived features are created.
     """
-
     df = df.copy()
 
-    if "date" in df.columns:
+    if "crop" in df.columns:
+        df["crop"] = df["crop"].apply(normalize_crop)
 
+    if "date" in df.columns:
         df["date"] = pd.to_datetime(
             df["date"],
             errors="coerce"
         )
-
-        df["month"] = df["date"].dt.month
-
-        df["day_of_week"] = df["date"].dt.dayofweek
-
-        df["day_of_year"] = df["date"].dt.dayofyear
-
-    if "crop" in df.columns:
-
-        df["crop"] = df["crop"].apply(normalize_crop)
 
     return df
 

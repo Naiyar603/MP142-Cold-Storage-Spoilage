@@ -1,29 +1,74 @@
 
 from pathlib import Path
+import json
 import logging
+
 import joblib
 import pandas as pd
 
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
+
 from src.mp142.stage5 import monitoring
 
 
-# Logging Configuration
+# ============================================================
+# 1. JSON LOGGING CONFIGURATION
+# ============================================================
+
+class JsonFormatter(logging.Formatter):
+
+    def format(self, record):
+        log_entry = {
+            "timestamp": self.formatTime(
+                record,
+                datefmt="%Y-%m-%dT%H:%M:%S"
+            ),
+            "level": record.levelname,
+            "message": record.getMessage()
+        }
+
+        if record.exc_info:
+            log_entry["exception"] = self.formatException(
+                record.exc_info
+            )
+
+        return json.dumps(log_entry)
+
+
+json_handler = logging.StreamHandler()
+json_handler.setFormatter(JsonFormatter())
+
 logging.basicConfig(
     level=logging.INFO,
-    format="%(asctime)s | %(levelname)s | %(message)s"
+    handlers=[json_handler],
+    force=True
 )
 
 logger = logging.getLogger(__name__)
 
 
+# ============================================================
+# 2. PROJECT PATHS AND MODEL LOADING
+# ============================================================
+
 ROOT = Path(__file__).resolve().parent.parent
+
 MODEL_PATH = ROOT / "models" / "champion_model.joblib"
 
+if not MODEL_PATH.exists():
+    raise FileNotFoundError(
+        f"Champion model not found: {MODEL_PATH}"
+    )
+
 model = joblib.load(MODEL_PATH)
+
 logger.info("Champion model loaded successfully")
 
+
+# ============================================================
+# 3. FASTAPI APPLICATION
+# ============================================================
 
 app = FastAPI(
     title="MP142 Cold Storage Spoilage API",
@@ -32,7 +77,15 @@ app = FastAPI(
 )
 
 
+# ============================================================
+# 4. REQUEST MODELS
+# ============================================================
+
 class PredictionInput(BaseModel):
+    """
+    Exactly eight input fields required by the assignment.
+    """
+
     storage_days: float = Field(gt=0)
     temp_set_c: float = Field(ge=0)
     humidity_pct: float = Field(ge=0, le=100)
@@ -41,11 +94,7 @@ class PredictionInput(BaseModel):
     door_openings_per_day: int = Field(ge=0)
     crop: str
     chamber: str
-    month: int = Field(ge=1, le=12)
-    day_of_week: int = Field(ge=0, le=6)
-    day_of_year: int = Field(ge=1, le=366)
 
-# stage 5.3 Input
 
 class PerformanceInput(BaseModel):
     actual: list[float]
@@ -57,13 +106,19 @@ class MLflowInput(BaseModel):
     parameters: dict | None = None
     model_name: str = "MP142"
 
+
 class RetrainingInput(BaseModel):
     dataset_path: str
     target_column: str
 
 
+# ============================================================
+# 5. HOME ENDPOINT
+# ============================================================
+
 @app.get("/")
 def home():
+
     logger.info("Home endpoint accessed")
 
     return {
@@ -73,22 +128,33 @@ def home():
     }
 
 
+# ============================================================
+# 6. HEALTH CHECK ENDPOINT
+# ============================================================
+
 @app.get("/health")
 def health_check():
+
     logger.info("Health check requested")
 
     return {
-        "status": "healthy",
-        "model_loaded": model is not None
+        "status": "ok"
     }
 
 
+# ============================================================
+# 7. SPOILAGE PREDICTION ENDPOINT
+# ============================================================
+
 @app.post("/predict")
 def predict_spoilage(data: PredictionInput):
+
     try:
         logger.info("Prediction request received")
 
-        input_data = pd.DataFrame([data.model_dump()])
+        input_data = pd.DataFrame([
+            data.model_dump()
+        ])
 
         prediction = model.predict(input_data)[0]
 
@@ -103,12 +169,15 @@ def predict_spoilage(data: PredictionInput):
         )
 
         return {
-            "predicted_spoilage_pct": round(float(prediction), 2),
+            "predicted_spoilage_pct": round(
+                float(prediction), 2
+            ),
             "unit": "percentage",
             "model": "Linear Regression"
         }
 
     except Exception as e:
+
         logger.exception("Prediction failed")
 
         raise HTTPException(
@@ -116,8 +185,14 @@ def predict_spoilage(data: PredictionInput):
             detail=f"Prediction failed: {str(e)}"
         )
 
+
+# ============================================================
+# 8. DATA DRIFT MONITORING
+# ============================================================
+
 @app.get("/monitoring/drift")
 def check_data_drift():
+
     try:
         logger.info("Data drift detection requested")
 
@@ -126,6 +201,7 @@ def check_data_drift():
         return result
 
     except Exception as e:
+
         logger.exception("Data drift detection failed")
 
         raise HTTPException(
@@ -134,8 +210,13 @@ def check_data_drift():
         )
 
 
+# ============================================================
+# 9. MODEL PERFORMANCE MONITORING
+# ============================================================
+
 @app.post("/monitoring/performance")
 def monitor_performance(data: PerformanceInput):
+
     try:
         logger.info("Performance monitoring requested")
 
@@ -162,6 +243,7 @@ def monitor_performance(data: PerformanceInput):
         raise
 
     except Exception as e:
+
         logger.exception("Performance monitoring failed")
 
         raise HTTPException(
@@ -170,8 +252,13 @@ def monitor_performance(data: PerformanceInput):
         )
 
 
+# ============================================================
+# 10. MLFLOW TRACKING ENDPOINT
+# ============================================================
+
 @app.post("/monitoring/mlflow")
 def monitor_mlflow(data: MLflowInput):
+
     try:
         logger.info("MLflow tracking requested")
 
@@ -184,6 +271,7 @@ def monitor_mlflow(data: MLflowInput):
         return result
 
     except Exception as e:
+
         logger.exception("MLflow tracking failed")
 
         raise HTTPException(
@@ -191,8 +279,14 @@ def monitor_mlflow(data: MLflowInput):
             detail=f"MLflow tracking failed: {str(e)}"
         )
 
+
+# ============================================================
+# 11. MONITORING DASHBOARD
+# ============================================================
+
 @app.get("/monitoring/dashboard")
 def monitoring_dashboard():
+
     try:
         logger.info("Monitoring dashboard requested")
 
@@ -201,6 +295,7 @@ def monitoring_dashboard():
         return result
 
     except Exception as e:
+
         logger.exception("Dashboard summary failed")
 
         raise HTTPException(
@@ -209,12 +304,24 @@ def monitoring_dashboard():
         )
 
 
+# ============================================================
+# 12. CANDIDATE MODEL RETRAINING
+# ============================================================
+
 @app.post("/monitoring/retrain")
 def retrain_candidate(data: RetrainingInput):
+
     try:
         logger.info("Candidate model retraining requested")
 
-        dataset_path = ROOT / data.dataset_path
+        dataset_path = (ROOT / data.dataset_path).resolve()
+
+        # Prevent paths outside the project directory.
+        if not dataset_path.is_relative_to(ROOT.resolve()):
+            raise HTTPException(
+                status_code=400,
+                detail="Dataset path must be inside the project directory"
+            )
 
         if not dataset_path.exists():
             raise HTTPException(
@@ -227,7 +334,10 @@ def retrain_candidate(data: RetrainingInput):
         if data.target_column not in dataset.columns:
             raise HTTPException(
                 status_code=400,
-                detail=f"Target column '{data.target_column}' not found in dataset"
+                detail=(
+                    f"Target column '{data.target_column}' "
+                    "not found in dataset"
+                )
             )
 
         result = monitoring.retrain_candidate_model(
@@ -241,6 +351,7 @@ def retrain_candidate(data: RetrainingInput):
         raise
 
     except Exception as e:
+
         logger.exception("Candidate model retraining failed")
 
         raise HTTPException(

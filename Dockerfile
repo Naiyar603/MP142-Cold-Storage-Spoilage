@@ -1,12 +1,17 @@
-FROM python:3.13-slim
+
+FROM python:3.12-slim
 
 WORKDIR /app
+
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
 
 COPY requirements-docker.txt .
 
 RUN pip install --no-cache-dir -r requirements-docker.txt
 
 COPY app/ ./app/
+COPY src/ ./src/
 COPY models/champion_model.joblib ./models/champion_model.joblib
 
 EXPOSE 8000

@@ -7,7 +7,7 @@
             "validation": {
                 "dataset": "train",
                 "rows": 1000,
-                "columns": 15,
+                "columns": 12,
                 "missing_values": 0,
                 "duplicate_rows": 0,
                 "crop_categories": [
@@ -2089,7 +2089,7 @@
             "validation": {
                 "dataset": "later",
                 "rows": 300,
-                "columns": 15,
+                "columns": 12,
                 "missing_values": 0,
                 "duplicate_rows": 0,
                 "crop_categories": [
@@ -2254,7 +2254,7 @@
             "validation": {
                 "dataset": "holdout",
                 "rows": 250,
-                "columns": 13,
+                "columns": 10,
                 "missing_values": 0,
                 "duplicate_rows": 0,
                 "crop_categories": [

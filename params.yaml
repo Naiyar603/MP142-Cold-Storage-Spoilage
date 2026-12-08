@@ -11,9 +11,6 @@ features:
     - power_cuts_hours
     - bag_weight_kg
     - door_openings_per_day
-    - month
-    - day_of_week
-    - day_of_year
 
   categorical:
     - crop
@@ -28,4 +25,3 @@ evaluation:
     - MAE
     - RMSE
     - R2
-    - MAPE
